@@ -1,252 +1,337 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#172554">
-<title>AI Smart Spreadsheet</title>
-
+<title>AI SMART SPREADSHEET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;font-family:Arial,sans-serif;
- background:#f1f4f9;color:#202b3c
-}
-button{cursor:pointer;font:inherit}
-header{
- height:62px;background:#172554;color:white;
- display:flex;align-items:center;justify-content:space-between;
- padding:0 18px;position:sticky;top:0;z-index:5
-}
-.logo{font-size:17px;font-weight:bold}
-.logo span{color:#60a5fa}
-.header-right{font-size:12px;color:#bfdbfe}
-.layout{display:flex;min-height:calc(100vh - 62px)}
-.sidebar{
- width:210px;background:white;border-right:1px solid #dce2ec;
- padding:18px 12px;flex-shrink:0
-}
-.nav{
- padding:12px;border-radius:8px;margin-bottom:5px;
- color:#536178;font-size:14px
-}
-.nav.active{background:#eaf1ff;color:#1d4ed8;font-weight:bold}
-.nav-title{font-size:11px;color:#94a3b8;margin:24px 10px 10px}
-.main{flex:1;padding:25px;min-width:0}
-h1{font-size:24px;margin:0 0 7px}
-.subtitle{color:#778399;font-size:13px}
-.actions{
- display:flex;gap:10px;flex-wrap:wrap;margin:22px 0
-}
-.btn{
- border:0;padding:11px 16px;border-radius:8px;
- font-size:13px;font-weight:bold
-}
-.primary{background:#2563eb;color:white}
-.secondary{background:white;color:#334155;border:1px solid #dce2ec}
-.cards{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
- gap:13px;margin-bottom:25px
-}
-.card{
- background:white;padding:17px;border:1px solid #e1e6ef;
- border-radius:12px
-}
-.card small{color:#8490a3}
-.card strong{display:block;font-size:23px;margin-top:9px}
-.section-title{font-size:16px;margin:24px 0 12px}
-.workbook{
- background:white;border:1px solid #e1e6ef;
- border-radius:12px;overflow:hidden
-}
-.book-row{
- padding:15px;display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid #edf0f5;
- font-size:13px
-}
-.book-icon{margin-right:10px;color:#16834a}
-.editor{
- display:none;background:white;border:1px solid #dce2ec;
- border-radius:10px;overflow:hidden;margin-top:20px
-}
-.editor-top{
- padding:13px;display:flex;justify-content:space-between;
- gap:10px;align-items:center;flex-wrap:wrap
-}
-.formula{
- padding:10px;background:#f8fafc;border-top:1px solid #e2e8f0;
- display:flex;gap:10px;align-items:center
-}
-.formula input{
- flex:1;min-width:0;padding:9px;border:1px solid #dce2ec;
- border-radius:5px
-}
-.grid-wrap{overflow:auto;max-height:55vh}
-table{border-collapse:collapse;min-width:650px;width:100%}
-td,th{
- border:1px solid #dce2ec;padding:9px;
- min-width:110px;height:37px;font-size:12px
-}
-th{background:#f1f5f9;color:#64748b}
+:root{--navy:#172554;--blue:#2563eb;--line:#dbe2ec;--muted:#718096;--bg:#f3f6fb;--green:#15803d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#1e293b;font:14px Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+header{height:58px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 15px;position:sticky;top:0;z-index:20}
+.brand{font-weight:800;letter-spacing:.2px}.brand span{color:#60a5fa}.topright{font-size:11px;color:#cbd5e1}
+.app{display:flex;min-height:calc(100vh - 58px)}
+aside{width:205px;background:#fff;border-right:1px solid var(--line);padding:16px 11px;flex-shrink:0}
+.nav{padding:12px;border-radius:8px;color:#536178;margin-bottom:5px;cursor:pointer}.nav.active,.nav:hover{background:#eaf1ff;color:#1d4ed8}
+.nav small{display:block;color:#94a3b8;font-size:10px;margin:20px 0 8px 3px}
+main{min-width:0;flex:1;padding:22px}
+h1{font-size:23px;margin:0 0 7px}.sub{color:var(--muted);font-size:13px}
+.actions,.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.btn{border:1px solid transparent;border-radius:7px;padding:10px 13px;font-size:12px;font-weight:700}
+.primary{background:var(--blue);color:white}.secondary{background:white;border-color:var(--line);color:#334155}.danger{background:#fee2e2;color:#b91c1c}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:20px 0}
+.stat,.panel{background:white;border:1px solid var(--line);border-radius:11px;padding:15px}
+.stat small{color:var(--muted)}.stat strong{display:block;font-size:22px;margin-top:8px}
+.panel-title{font-weight:700;margin:23px 0 11px}.bookrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px;border-bottom:1px solid #edf0f5}.bookrow:last-child{border:0}
+.book-actions{display:flex;gap:5px}.empty{text-align:center;color:#94a3b8;padding:30px 10px}
+#editor{display:none;background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.edhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;flex-wrap:wrap}
+.edtitle{font-weight:700}.status{font-size:11px;color:var(--green);margin-top:5px}
+.toolbar{margin:0;padding:9px;background:#f8fafc;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.toolbar .btn{padding:8px 10px}
+.formula{display:flex;gap:8px;align-items:center;padding:9px;border-bottom:1px solid var(--line)}
+#cellName{min-width:35px;font-weight:bold;font-size:12px}
+#formulaInput{flex:1;min-width:0;border:1px solid var(--line);border-radius:5px;padding:9px}
+.gridwrap{overflow:auto;max-height:60vh}
+table{border-collapse:collapse;min-width:900px;width:100%;table-layout:fixed}
+th,td{border:1px solid #dbe2ec;height:34px;min-width:95px;padding:5px 7px;font-size:12px}
+th{background:#f1f5f9;color:#64748b;font-weight:700}
+th:first-child{width:42px;position:sticky;left:0;z-index:2}
+td{background:white;white-space:nowrap;overflow:hidden;outline:none}
 td:focus{outline:2px solid #3b82f6;outline-offset:-2px}
-.tabs{display:flex;background:#f8fafc;border-top:1px solid #ddd}
-.tab{padding:12px 17px;font-size:12px;border-right:1px solid #ddd}
-.tab.active{background:white;color:#2563eb;font-weight:bold}
-.empty{
- text-align:center;padding:35px 10px;color:#8290a5;
- font-size:13px
-}
-footer{font-size:11px;color:#94a3b8;text-align:center;padding:20px}
-@media(max-width:700px){
- .sidebar{display:none}
- .main{padding:16px 11px}
- .cards{grid-template-columns:1fr 1fr}
- .cards .card:last-child{grid-column:span 2}
- h1{font-size:21px}
- header{padding:0 12px}
-}
+td.bold{font-weight:bold}td.negative{color:#b91c1c}
+.sheetbar{display:flex;align-items:center;gap:5px;padding:8px;background:#f8fafc;border-top:1px solid var(--line);overflow-x:auto}
+#sheetTabs{display:flex;gap:5px}
+.tab{border:0;border-radius:5px;background:#e8edf5;padding:9px 12px;font-size:12px;white-space:nowrap;color:#475569}
+.tab.active{background:#fff;color:#2563eb;font-weight:bold;border-bottom:2px solid #2563eb}
+.sheet-tools{display:flex;gap:5px;margin-left:auto}.sheet-tools button{border:1px solid var(--line);background:white;border-radius:5px;padding:8px 10px;font-size:11px;white-space:nowrap}
+.modalback{display:none;position:fixed;inset:0;background:#0f172a99;z-index:50;align-items:center;justify-content:center;padding:15px}
+.modal{background:white;border-radius:13px;padding:18px;width:min(440px,100%);max-height:90vh;overflow:auto}
+.modal h3{margin:0 0 10px}.modal p{font-size:13px;color:#64748b;line-height:1.5}
+.modal input{width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;margin:8px 0}
+.progress{height:7px;background:#e2e8f0;border-radius:10px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;width:0;background:#2563eb;transition:width .2s}
+footer{text-align:center;color:#94a3b8;font-size:11px;padding:18px}
+@media(max-width:720px){aside{display:none}main{padding:13px 9px}header{padding:0 11px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}h1{font-size:21px}.topright{font-size:10px}}
 </style>
 </head>
-
 <body>
-<header>
- <div class="logo">▦ AI <span>SMART</span> SPREADSHEET</div>
- <div class="header-right">AI Workspace</div>
-</header>
-
-<div class="layout">
-
-<aside class="sidebar">
- <div class="nav active">▦ Dashboard</div>
- <div class="nav" onclick="openEditor()">▤ Spreadsheet</div>
- <div class="nav">✧ AI Image Scanner</div>
- <div class="nav">◷ Recent Files</div>
- <div class="nav-title">WORKSPACE</div>
- <div class="nav">▣ My Workbooks</div>
- <div class="nav">⚙ Settings</div>
+<header><div class="brand">▦ AI <span>SMART</span> SPREADSHEET</div><div class="topright" id="connection">Memulai...</div></header>
+<div class="app">
+<aside>
+ <div class="nav active" onclick="showDashboard()">▦ Dashboard</div>
+ <div class="nav" onclick="showDashboard()">▤ My Workbooks</div>
+ <div class="nav" onclick="openImport()">✧ AI Image Scanner</div>
+ <small>WORKSPACE</small>
+ <div class="nav" onclick="newWorkbook()">＋ New Workbook</div>
 </aside>
-
-<main class="main">
-
+<main>
 <section id="dashboard">
- <h1>Dashboard</h1>
- <div class="subtitle">Selamat datang di AI Smart Spreadsheet.</div>
-
+ <h1>Dashboard</h1><div class="sub">Ubah foto tabel menjadi spreadsheet yang bisa diedit.</div>
  <div class="actions">
   <button class="btn primary" onclick="newWorkbook()">＋ New Workbook</button>
-  <button class="btn secondary" onclick="document.getElementById('imageInput').click()">▧ Import Image</button>
+  <button class="btn secondary" onclick="openImport()">▧ Import Image with AI</button>
+  <input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
  </div>
-
- <input type="file" id="imageInput" accept="image/png,image/jpeg" hidden>
-
- <div class="cards">
-  <div class="card"><small>Total Workbooks</small><strong id="total">0</strong></div>
-  <div class="card"><small>Sheets</small><strong>0</strong></div>
-  <div class="card"><small>AI Scanner</small><strong>Ready</strong></div>
+ <div class="stats">
+  <div class="stat"><small>Total Workbooks</small><strong id="bookCount">0</strong></div>
+  <div class="stat"><small>Total Sheets</small><strong id="sheetCount">0</strong></div>
+  <div class="stat"><small>Auto Save</small><strong>ON</strong></div>
  </div>
-
- <div class="section-title">Recent Workbooks</div>
- <div class="workbook" id="bookList">
-  <div class="empty">Belum ada workbook.<br>Buat workbook pertamamu.</div>
- </div>
+ <div class="panel-title">My Workbooks</div>
+ <div class="panel" id="bookList"><div class="empty">Belum ada workbook. Buat workbook pertama.</div></div>
 </section>
 
-<section class="editor" id="editor">
- <div class="editor-top">
-  <strong id="bookName">Untitled Workbook</strong>
-  <button class="btn secondary" onclick="backHome()">← Dashboard</button>
+<section id="editor">
+ <div class="edhead">
+  <div><div class="edtitle" id="bookTitle">Workbook</div><div class="status" id="saveStatus">Tersimpan</div></div>
+  <button class="btn secondary" onclick="showDashboard()">← Dashboard</button>
  </div>
-
- <div class="formula">
-  <strong id="cellName">A1</strong>
-  <span>fx</span>
-  <input id="formulaInput" placeholder="Masukkan data atau rumus...">
-  <button class="btn primary" onclick="applyFormula()">OK</button>
+ <div class="toolbar">
+  <button class="btn secondary" onclick="addSheet()">＋ Sheet</button>
+  <button class="btn secondary" onclick="renameSheet()">Rename Sheet</button>
+  <button class="btn danger" onclick="deleteSheet()">Hapus Sheet</button>
+  <button class="btn secondary" onclick="addRow()">＋ Baris</button>
+  <button class="btn secondary" onclick="addColumn()">＋ Kolom</button>
+  <button class="btn secondary" onclick="toggleBold()">B</button>
+  <button class="btn secondary" onclick="exportXlsx()">Excel</button>
+  <button class="btn secondary" onclick="exportPdf()">PDF</button>
+  <button class="btn secondary" onclick="exportImage()">PNG</button>
+  <button class="btn secondary" onclick="openImport()">AI Import</button>
  </div>
-
- <div class="grid-wrap">
-  <table id="sheet"></table>
- </div>
-
- <div class="tabs">
-  <div class="tab active">Sheet 1</div>
-  <div class="tab" onclick="addSheet()">＋</div>
- </div>
+ <div class="formula"><span id="cellName">A1</span><b>fx</b><input id="formulaInput" placeholder="Masukkan nilai atau rumus, contoh =SUM(B1:B5)"><button class="btn primary" onclick="applyFormulaBar()">OK</button></div>
+ <div class="gridwrap" id="gridWrap"><table id="grid"></table></div>
+ <div class="sheetbar"><div id="sheetTabs"></div><div class="sheet-tools"><button onclick="addSheet()">＋ Sheet</button></div></div>
 </section>
+<footer>AI SMART SPREADSHEET · Simpan data di perangkat ini</footer>
+</main></div>
 
-<footer>AI SMART SPREADSHEET · Your Intelligent Workspace</footer>
-</main>
+<div class="modalback" id="importModal">
+ <div class="modal">
+  <h3>✧ AI Image Scanner</h3>
+  <p>Pilih foto tabel atau dokumen. AI akan membaca isi gambar lalu memasukkannya ke sheet aktif.</p>
+  <input id="modalFile" type="file" accept="image/png,image/jpeg,image/webp">
+  <div id="aiProgress" class="progress" style="display:none"><i id="progressBar"></i></div>
+  <p id="aiMessage">Format yang didukung: JPG, PNG, WEBP. Pastikan tulisan terlihat jelas.</p>
+  <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+   <button class="btn secondary" onclick="closeImport()">Batal</button>
+   <button class="btn primary" id="scanButton" onclick="scanImage()">Baca gambar & masukkan</button>
+  </div>
+ </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script>
-let workbookCount=0;
-let activeCell=null;
+// ISI DUA NILAI INI DARI SUPABASE PROJECT SETTINGS > API
+const SUPABASE_URL = "PASTE_PROJECT_URL_HERE";
+const SUPABASE_ANON_KEY = "PASTE_PUBLISHABLE_OR_ANON_KEY_HERE";
 
+const STORAGE_KEY="ai_ss_workbooks_v1";
+let supabaseClient=null,books=[],activeBookId=null,activeSheetId=null,activeCell=null;
+let rows=30,cols=12;
+
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function book(){return books.find(x=>x.id===activeBookId)}
+function sheet(){return book()?.sheets.find(x=>x.id===activeSheetId)}
+function colName(n){let s="";while(n){let r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26)}return s}
+function save(){
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(books));const e=document.getElementById("saveStatus");if(e)e.textContent="✓ Tersimpan otomatis";updateStats()}
+ catch(e){alert("Penyimpanan perangkat penuh. Ekspor workbook sebagai Excel agar data aman.")}
+}
+function load(){
+ try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");books=Array.isArray(d)?d:[]}catch(e){books=[]}
+ renderBooks();updateStats()
+}
+function updateStats(){
+ document.getElementById("bookCount").textContent=books.length;
+ document.getElementById("sheetCount").textContent=books.reduce((n,b)=>n+(b.sheets?.length||0),0)
+}
 function newWorkbook(){
- workbookCount++;
- document.getElementById('total').textContent=workbookCount;
- document.getElementById('bookName').textContent='Workbook '+workbookCount;
- let list=document.getElementById('bookList');
- if(workbookCount===1)list.innerHTML='';
- let row=document.createElement('div');
- row.className='book-row';
- row.innerHTML='<span><span class="book-icon">▤</span>Workbook '+workbookCount+'</span>';
- let btn=document.createElement('button');
- btn.className='btn secondary';
- btn.textContent='Open';
- btn.onclick=openEditor;
- row.appendChild(btn);
- list.appendChild(row);
- openEditor();
+ const s={id:uid(),name:"Sheet 1",cells:{},rows:30,cols:12};
+ const b={id:uid(),name:"Workbook "+(books.length+1),sheets:[s],activeSheet:s.id};
+ books.unshift(b);activeBookId=b.id;activeSheetId=s.id;rows=30;cols=12;save();renderBooks();openEditor()
 }
-
+function renderBooks(){
+ const el=document.getElementById("bookList");el.innerHTML="";
+ if(!books.length){el.innerHTML='<div class="empty">Belum ada workbook. Buat workbook pertama.</div>';return}
+ books.forEach(b=>{
+  const row=document.createElement("div");row.className="bookrow";
+  const name=document.createElement("span");name.textContent="▤ "+b.name+" · "+b.sheets.length+" sheet";
+  const actions=document.createElement("div");actions.className="book-actions";
+  const open=document.createElement("button");open.className="btn secondary";open.textContent="Buka";open.onclick=()=>openBook(b.id);
+  const del=document.createElement("button");del.className="btn danger";del.textContent="Hapus";del.onclick=()=>{if(confirm("Hapus "+b.name+"?")){books=books.filter(x=>x.id!==b.id);save();renderBooks()}};
+  actions.append(open,del);row.append(name,actions);el.append(row)
+ });updateStats()
+}
+function openBook(id){activeBookId=id;activeSheetId=book().activeSheet||book().sheets[0].id;openEditor()}
 function openEditor(){
- document.getElementById('dashboard').style.display='none';
- document.getElementById('editor').style.display='block';
- if(!document.querySelector('#sheet tr'))createGrid();
+ document.getElementById("dashboard").style.display="none";document.getElementById("editor").style.display="block";
+ document.getElementById("bookTitle").textContent=book().name;renderSheets();renderGrid()
 }
-
-function backHome(){
- document.getElementById('editor').style.display='none';
- document.getElementById('dashboard').style.display='block';
-}
-
-function createGrid(){
- let table=document.getElementById('sheet');
- let html='<tr><th>#</th>';
- for(let c=0;c<10;c++)html+='<th>'+String.fromCharCode(65+c)+'</th>';
- html+='</tr>';
- for(let r=1;r<=30;r++){
-  html+='<tr><th>'+r+'</th>';
-  for(let c=0;c<10;c++){
-   html+='<td contenteditable="true" data-cell="'+String.fromCharCode(65+c)+r+'" onclick="selectCell(this)"></td>';
-  }
-  html+='</tr>';
- }
- table.innerHTML=html;
-}
-
-function selectCell(cell){
- activeCell=cell;
- document.getElementById('cellName').textContent=cell.dataset.cell;
- document.getElementById('formulaInput').value=cell.textContent;
-}
-
-function applyFormula(){
- if(!activeCell)return;
- activeCell.textContent=document.getElementById('formulaInput').value;
-}
-
+function showDashboard(){document.getElementById("editor").style.display="none";document.getElementById("dashboard").style.display="block";renderBooks()}
 function addSheet(){
- alert('Fitur multi-sheet akan kita kembangkan pada tahap berikutnya.');
+ const b=book();if(!b)return;const s={id:uid(),name:"Sheet "+(b.sheets.length+1),cells:{},rows:30,cols:12};
+ b.sheets.push(s);b.activeSheet=s.id;activeSheetId=s.id;rows=30;cols=12;save();renderSheets();renderGrid()
 }
-
-document.getElementById('imageInput').addEventListener('change',function(){
- if(this.files.length){
-  alert('Import gambar akan diaktifkan pada tahap AI Scanner.');
+function renderSheets(){
+ const tabs=document.getElementById("sheetTabs");tabs.innerHTML="";
+ book().sheets.forEach(s=>{const x=document.createElement("button");x.className="tab"+(s.id===activeSheetId?" active":"");x.textContent=s.name;x.onclick=()=>{activeSheetId=s.id;book().activeSheet=s.id;activeCell=null;rows=s.rows||30;cols=s.cols||12;save();renderSheets();renderGrid()};tabs.append(x)})
+}
+function renameSheet(){const s=sheet();const v=prompt("Nama sheet:",s.name);if(v&&v.trim()){s.name=v.trim().slice(0,40);save();renderSheets()}}
+function deleteSheet(){
+ const b=book();if(b.sheets.length===1){alert("Minimal harus ada satu sheet.");return}
+ if(!confirm("Hapus sheet "+sheet().name+"?"))return;
+ b.sheets=b.sheets.filter(s=>s.id!==activeSheetId);activeSheetId=b.sheets[0].id;b.activeSheet=activeSheetId;rows=b.sheets[0].rows||30;cols=b.sheets[0].cols||12;activeCell=null;save();renderSheets();renderGrid()
+}
+function addRow(){rows++;sheet().rows=rows;save();renderGrid()}
+function addColumn(){if(cols>=40){alert("Maksimal 40 kolom pada tampilan ini.");return}cols++;sheet().cols=cols;save();renderGrid()}
+function cellValue(ref,stack=[]){
+ const s=sheet();const raw=s.cells[ref]??"";
+ if(typeof raw!=="string"||!raw.startsWith("="))return raw;
+ if(stack.includes(ref))return "#CYCLE!";
+ try{return String(evaluateFormula(raw.slice(1),stack.concat(ref)))}catch(e){return "#ERROR!"}
+}
+function rangeValues(range,stack){
+ const p=range.split(":");if(p.length!==2)return [cellValue(range,stack)];
+ const parse=x=>{const m=x.match(/^([A-Z]+)(\d+)$/i);if(!m)throw Error("range");let c=0;for(const z of m[1].toUpperCase())c=c*26+z.charCodeAt(0)-64;return {c,r:+m[2]}};
+ const a=parse(p[0]),b=parse(p[1]),out=[];
+ for(let r=Math.min(a.r,b.r);r<=Math.max(a.r,b.r);r++)for(let c=Math.min(a.c,b.c);c<=Math.max(a.c,b.c);c++)out.push(cellValue(colName(c)+r,stack));
+ return out
+}
+function evaluateFormula(expr,stack=[]){
+ expr=expr.trim();
+ const fn=expr.match(/^(SUM|AVERAGE|MIN|MAX|COUNT|COUNTA)\((.*)\)$/i);
+ if(fn){
+  const vals=fn[2].split(",").flatMap(x=>rangeValues(x.trim(),stack));
+  const nums=vals.filter(x=>String(x).trim()!==""&&Number.isFinite(Number(x))).map(Number);
+  const name=fn[1].toUpperCase();
+  if(name==="COUNTA")return vals.filter(x=>String(x).trim()!=="").length;
+  if(name==="COUNT")return nums.length;
+  if(!nums.length)return 0;
+  if(name==="SUM")return nums.reduce((a,b)=>a+b,0);
+  if(name==="AVERAGE")return nums.reduce((a,b)=>a+b,0)/nums.length;
+  if(name==="MIN")return Math.min(...nums);
+  return Math.max(...nums)
  }
-});
+ const iff=expr.match(/^IF\((.*?),(.*?),(.*)\)$/i);
+ if(iff){
+  const condition=iff[1].trim().replace(/([A-Z]+[0-9]+)/gi,m=>Number(cellValue(m,stack))||0);
+  const ok=/^(-?\d+(?:\.\d+)?)\s*(>=|<=|<>|=|>|<)\s*(-?\d+(?:\.\d+)?)$/.exec(condition);
+  if(!ok)throw Error("IF condition");
+  const a=+ok[1],b=+ok[3],op=ok[2];
+  const yes=op===">"?a>b:op==="<"?a<b:op===">="?a>=b:op==="<="?a<=b:op==="="?a===b:a!==b;
+  return resolveOperand(yes?iff[2]:iff[3],stack)
+ }
+ let arithmetic=expr.replace(/([A-Z]+[0-9]+)/gi,m=>{const v=Number(cellValue(m.toUpperCase(),stack));return Number.isFinite(v)?String(v):"0"});
+ if(!/^[0-9+\-*/().\s%]+$/.test(arithmetic))throw Error("formula");
+ return Function('"use strict";return ('+arithmetic+')')()
+}
+function resolveOperand(x,stack){
+ x=x.trim();if(/^".*"$/.test(x))return x.slice(1,-1);
+ if(/^[A-Z]+\d+$/i.test(x))return cellValue(x.toUpperCase(),stack);
+ if(/^[-+]?\d+(\.\d+)?$/.test(x))return Number(x);
+ return x
+}
+function displayValue(raw,ref){
+ if(typeof raw==="string"&&raw.startsWith("="))return cellValue(ref);
+ return raw
+}
+function renderGrid(){
+ const s=sheet();if(!s)return;rows=s.rows||rows;cols=s.cols||cols;
+ const t=document.getElementById("grid");let h="<tr><th>#</th>";
+ for(let c=1;c<=cols;c++)h+="<th>"+colName(c)+"</th>";h+="</tr>";
+ for(let r=1;r<=rows;r++){h+="<tr><th>"+r+"</th>";for(let c=1;c<=cols;c++){const key=colName(c)+r;h+='<td contenteditable="true" spellcheck="false" data-cell="'+key+'"></td>'}h+="</tr>"}
+ t.innerHTML=h;
+ t.querySelectorAll("td").forEach(td=>{
+  const key=td.dataset.cell;td.textContent=displayValue(s.cells[key]??"",key);
+  td.addEventListener("focus",()=>selectCell(td));
+  td.addEventListener("input",()=>{s.cells[key]=td.textContent;document.getElementById("formulaInput").value=td.textContent;save()});
+  td.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const n=td.parentElement.nextElementSibling?.querySelectorAll("td")[Array.from(td.parentElement.querySelectorAll("td")).indexOf(td)];n?.focus()}});
+  if(s.styles?.[key]?.bold)td.classList.add("bold")
+ });
+ document.getElementById("cellName").textContent="A1";document.getElementById("formulaInput").value=""
+}
+function selectCell(td){activeCell=td;document.getElementById("cellName").textContent=td.dataset.cell;document.getElementById("formulaInput").value=sheet().cells[td.dataset.cell]??""}
+function applyFormulaBar(){
+ if(!activeCell)return;const key=activeCell.dataset.cell;sheet().cells[key]=document.getElementById("formulaInput").value;renderGrid();const target=document.querySelector('[data-cell="'+key+'"]');target?.focus();selectCell(target);save()
+}
+function toggleBold(){if(!activeCell){alert("Pilih sel terlebih dahulu.");return}const s=sheet();s.styles=s.styles||{};const key=activeCell.dataset.cell;s.styles[key]=s.styles[key]||{};s.styles[key].bold=!s.styles[key].bold;renderGrid();const t=document.querySelector('[data-cell="'+key+'"]');t?.focus();selectCell(t);save()}
+function openImport(){
+ if(!book())newWorkbook();
+ document.getElementById("importModal").style.display="flex";
+ document.getElementById("modalFile").value="";document.getElementById("aiMessage").textContent="Pilih foto tabel JPG, PNG, atau WEBP."
+}
+function closeImport(){document.getElementById("importModal").style.display="none"}
+function fileToBase64(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(",")[1]);r.onerror=reject;r.readAsDataURL(file)})}
+async function scanImage(){
+ const file=document.getElementById("modalFile").files[0];if(!file){alert("Pilih gambar dahulu.");return}
+ if(file.size>8*1024*1024){alert("Ukuran gambar maksimal 8 MB.");return}
+ if(!["image/png","image/jpeg","image/webp"].includes(file.type)){alert("Format harus JPG, PNG, atau WEBP.");return}
+ const btn=document.getElementById("scanButton"),msg=document.getElementById("aiMessage"),prog=document.getElementById("aiProgress"),bar=document.getElementById("progressBar");
+ btn.disabled=true;btn.textContent="AI sedang membaca...";prog.style.display="block";bar.style.width="35%";msg.textContent="Mengirim gambar ke AI. Mohon tunggu...";
+ try{
+  if(!supabaseClient)throw Error("Supabase belum dikonfigurasi. Isi URL dan key di index.html.");
+  const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!sessionData.session){const {error}=await supabaseClient.auth.signInAnonymously();if(error)throw error}
+  bar.style.width="65%";
+  const base64=await fileToBase64(file);
+  const {data,error}=await supabaseClient.functions.invoke("ai-spreadsheet",{body:{mimeType:file.type,imageBase64:base64}});
+  if(error)throw error;
+  if(!data||!Array.isArray(data.rows)||!data.rows.length)throw Error("AI tidak menemukan tabel yang dapat dibaca.");
+  bar.style.width="90%";
+  const s=sheet();const startRow=Object.keys(s.cells).length?Math.max(rows,1)+1:1;
+  const matrix=data.rows;
+  const maxCols=Math.max(...matrix.map(r=>r.length));
+  while(cols<maxCols){cols++;s.cols=cols}
+  while(rows<startRow+matrix.length-1){rows++;s.rows=rows}
+  matrix.forEach((line,ri)=>line.forEach((value,ci)=>{s.cells[colName(ci+1)+(startRow+ri)]=String(value??"")}));
+  save();renderGrid();bar.style.width="100%";
+  msg.textContent="Berhasil! "+matrix.length+" baris data dimasukkan ke "+s.name+".";
+  setTimeout(closeImport,1200)
+ }catch(e){console.error(e);msg.textContent="Gagal: "+(e.message||"Periksa koneksi dan konfigurasi Supabase.")}
+ finally{btn.disabled=false;btn.textContent="Baca gambar & masukkan";setTimeout(()=>{prog.style.display="none";bar.style.width="0"},1500)}
+}
+function exportXlsx(){
+ const wb=XLSX.utils.book_new();
+ book().sheets.forEach(s=>{
+  const maxR=Math.max(s.rows||30,1),maxC=Math.max(s.cols||12,1),data=[];
+  for(let r=1;r<=maxR;r++){const line=[];for(let c=1;c<=maxC;c++){const k=colName(c)+r;let v=s.cells[k]??"";if(typeof v==="string"&&v.startsWith("="))v=v;line.push(v)}data.push(line)}
+  const ws=XLSX.utils.aoa_to_sheet(data);XLSX.utils.book_append_sheet(wb,ws,s.name.slice(0,31))
+ });
+ XLSX.writeFile(wb,(book().name||"Workbook")+".xlsx")
+}
+function exportPdf(){
+ const s=sheet(),data=[];
+ for(let r=1;r<=rows;r++){const line=[];for(let c=1;c<=cols;c++){const k=colName(c)+r;line.push(String(displayValue(s.cells[k]??"",k)))}data.push(line)}
+ const doc=new jspdf.jsPDF({orientation:cols>6?"landscape":"portrait",unit:"pt",format:"a4"});
+ doc.text(book().name+" - "+s.name,35,30);
+ doc.autoTable({head:[data[0]],body:data.slice(1),startY:45,styles:{fontSize:8,cellPadding:4},horizontalPageBreak:true});
+ doc.save((book().name||"Workbook")+"-"+s.name+".pdf")
+}
+async function exportImage(){
+ const target=document.getElementById("grid");
+ try{const canvas=await html2canvas(target,{scale:2,backgroundColor:"#ffffff"});const a=document.createElement("a");a.download=(sheet().name||"Sheet")+".png";a.href=canvas.toDataURL("image/png");a.click()}
+ catch(e){alert("Gagal membuat gambar: "+e.message)}
+}
+async function initSupabase(){
+ if(SUPABASE_URL.includes("PASTE_")||SUPABASE_ANON_KEY.includes("PASTE_")){
+  document.getElementById("connection").textContent="Supabase belum diatur";return
+ }
+ try{
+  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;
+  if(!data.session){const {error:signError}=await supabaseClient.auth.signInAnonymously();if(signError)throw signError}
+  document.getElementById("connection").textContent="● AI Backend siap"
+ }catch(e){document.getElementById("connection").textContent="Periksa konfigurasi Supabase";console.error(e)}
+}
+document.getElementById("imageFile").addEventListener("change",e=>{if(e.target.files[0]){const chosen=e.target.files;openImport();document.getElementById("modalFile").files=chosen}});
+load();initSupabase();
 </script>
 </body>
 </html>
