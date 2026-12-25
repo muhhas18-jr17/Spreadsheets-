@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>AI Smart Spreadsheet</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f1f4f9;color:#202b3c
+}
+button{cursor:pointer;font:inherit}
+header{
+ height:62px;background:#172554;color:white;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 18px;position:sticky;top:0;z-index:5
+}
+.logo{font-size:17px;font-weight:bold}
+.logo span{color:#60a5fa}
+.header-right{font-size:12px;color:#bfdbfe}
+.layout{display:flex;min-height:calc(100vh - 62px)}
+.sidebar{
+ width:210px;background:white;border-right:1px solid #dce2ec;
+ padding:18px 12px;flex-shrink:0
+}
+.nav{
+ padding:12px;border-radius:8px;margin-bottom:5px;
+ color:#536178;font-size:14px
+}
+.nav.active{background:#eaf1ff;color:#1d4ed8;font-weight:bold}
+.nav-title{font-size:11px;color:#94a3b8;margin:24px 10px 10px}
+.main{flex:1;padding:25px;min-width:0}
+h1{font-size:24px;margin:0 0 7px}
+.subtitle{color:#778399;font-size:13px}
+.actions{
+ display:flex;gap:10px;flex-wrap:wrap;margin:22px 0
+}
+.btn{
+ border:0;padding:11px 16px;border-radius:8px;
+ font-size:13px;font-weight:bold
+}
+.primary{background:#2563eb;color:white}
+.secondary{background:white;color:#334155;border:1px solid #dce2ec}
+.cards{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:13px;margin-bottom:25px
+}
+.card{
+ background:white;padding:17px;border:1px solid #e1e6ef;
+ border-radius:12px
+}
+.card small{color:#8490a3}
+.card strong{display:block;font-size:23px;margin-top:9px}
+.section-title{font-size:16px;margin:24px 0 12px}
+.workbook{
+ background:white;border:1px solid #e1e6ef;
+ border-radius:12px;overflow:hidden
+}
+.book-row{
+ padding:15px;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #edf0f5;
+ font-size:13px
+}
+.book-icon{margin-right:10px;color:#16834a}
+.editor{
+ display:none;background:white;border:1px solid #dce2ec;
+ border-radius:10px;overflow:hidden;margin-top:20px
+}
+.editor-top{
+ padding:13px;display:flex;justify-content:space-between;
+ gap:10px;align-items:center;flex-wrap:wrap
+}
+.formula{
+ padding:10px;background:#f8fafc;border-top:1px solid #e2e8f0;
+ display:flex;gap:10px;align-items:center
+}
+.formula input{
+ flex:1;min-width:0;padding:9px;border:1px solid #dce2ec;
+ border-radius:5px
+}
+.grid-wrap{overflow:auto;max-height:55vh}
+table{border-collapse:collapse;min-width:650px;width:100%}
+td,th{
+ border:1px solid #dce2ec;padding:9px;
+ min-width:110px;height:37px;font-size:12px
+}
+th{background:#f1f5f9;color:#64748b}
+td:focus{outline:2px solid #3b82f6;outline-offset:-2px}
+.tabs{display:flex;background:#f8fafc;border-top:1px solid #ddd}
+.tab{padding:12px 17px;font-size:12px;border-right:1px solid #ddd}
+.tab.active{background:white;color:#2563eb;font-weight:bold}
+.empty{
+ text-align:center;padding:35px 10px;color:#8290a5;
+ font-size:13px
+}
+footer{font-size:11px;color:#94a3b8;text-align:center;padding:20px}
+@media(max-width:700px){
+ .sidebar{display:none}
+ .main{padding:16px 11px}
+ .cards{grid-template-columns:1fr 1fr}
+ .cards .card:last-child{grid-column:span 2}
+ h1{font-size:21px}
+ header{padding:0 12px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">▦ AI <span>SMART</span> SPREADSHEET</div>
+ <div class="header-right">AI Workspace</div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+ <div class="nav active">▦ Dashboard</div>
+ <div class="nav" onclick="openEditor()">▤ Spreadsheet</div>
+ <div class="nav">✧ AI Image Scanner</div>
+ <div class="nav">◷ Recent Files</div>
+ <div class="nav-title">WORKSPACE</div>
+ <div class="nav">▣ My Workbooks</div>
+ <div class="nav">⚙ Settings</div>
+</aside>
+
+<main class="main">
+
+<section id="dashboard">
+ <h1>Dashboard</h1>
+ <div class="subtitle">Selamat datang di AI Smart Spreadsheet.</div>
+
+ <div class="actions">
+  <button class="btn primary" onclick="newWorkbook()">＋ New Workbook</button>
+  <button class="btn secondary" onclick="document.getElementById('imageInput').click()">▧ Import Image</button>
+ </div>
+
+ <input type="file" id="imageInput" accept="image/png,image/jpeg" hidden>
+
+ <div class="cards">
+  <div class="card"><small>Total Workbooks</small><strong id="total">0</strong></div>
+  <div class="card"><small>Sheets</small><strong>0</strong></div>
+  <div class="card"><small>AI Scanner</small><strong>Ready</strong></div>
+ </div>
+
+ <div class="section-title">Recent Workbooks</div>
+ <div class="workbook" id="bookList">
+  <div class="empty">Belum ada workbook.<br>Buat workbook pertamamu.</div>
+ </div>
+</section>
+
+<section class="editor" id="editor">
+ <div class="editor-top">
+  <strong id="bookName">Untitled Workbook</strong>
+  <button class="btn secondary" onclick="backHome()">← Dashboard</button>
+ </div>
+
+ <div class="formula">
+  <strong id="cellName">A1</strong>
+  <span>fx</span>
+  <input id="formulaInput" placeholder="Masukkan data atau rumus...">
+  <button class="btn primary" onclick="applyFormula()">OK</button>
+ </div>
+
+ <div class="grid-wrap">
+  <table id="sheet"></table>
+ </div>
+
+ <div class="tabs">
+  <div class="tab active">Sheet 1</div>
+  <div class="tab" onclick="addSheet()">＋</div>
+ </div>
+</section>
+
+<footer>AI SMART SPREADSHEET · Your Intelligent Workspace</footer>
+</main>
+</div>
+
+<script>
+let workbookCount=0;
+let activeCell=null;
+
+function newWorkbook(){
+ workbookCount++;
+ document.getElementById('total').textContent=workbookCount;
+ document.getElementById('bookName').textContent='Workbook '+workbookCount;
+ let list=document.getElementById('bookList');
+ if(workbookCount===1)list.innerHTML='';
+ let row=document.createElement('div');
+ row.className='book-row';
+ row.innerHTML='<span><span class="book-icon">▤</span>Workbook '+workbookCount+'</span>';
+ let btn=document.createElement('button');
+ btn.className='btn secondary';
+ btn.textContent='Open';
+ btn.onclick=openEditor;
+ row.appendChild(btn);
+ list.appendChild(row);
+ openEditor();
+}
+
+function openEditor(){
+ document.getElementById('dashboard').style.display='none';
+ document.getElementById('editor').style.display='block';
+ if(!document.querySelector('#sheet tr'))createGrid();
+}
+
+function backHome(){
+ document.getElementById('editor').style.display='none';
+ document.getElementById('dashboard').style.display='block';
+}
+
+function createGrid(){
+ let table=document.getElementById('sheet');
+ let html='<tr><th>#</th>';
+ for(let c=0;c<10;c++)html+='<th>'+String.fromCharCode(65+c)+'</th>';
+ html+='</tr>';
+ for(let r=1;r<=30;r++){
+  html+='<tr><th>'+r+'</th>';
+  for(let c=0;c<10;c++){
+   html+='<td contenteditable="true" data-cell="'+String.fromCharCode(65+c)+r+'" onclick="selectCell(this)"></td>';
+  }
+  html+='</tr>';
+ }
+ table.innerHTML=html;
+}
+
+function selectCell(cell){
+ activeCell=cell;
+ document.getElementById('cellName').textContent=cell.dataset.cell;
+ document.getElementById('formulaInput').value=cell.textContent;
+}
+
+function applyFormula(){
+ if(!activeCell)return;
+ activeCell.textContent=document.getElementById('formulaInput').value;
+}
+
+function addSheet(){
+ alert('Fitur multi-sheet akan kita kembangkan pada tahap berikutnya.');
+}
+
+document.getElementById('imageInput').addEventListener('change',function(){
+ if(this.files.length){
+  alert('Import gambar akan diaktifkan pada tahap AI Scanner.');
+ }
+});
+</script>
+</body>
+</html>
